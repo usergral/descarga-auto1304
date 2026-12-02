@@ -75,6 +75,7 @@
 
       var campos = [], fechas = {}, dominios = {};
       (meta.fields || []).forEach(function (f) {
+        if (f.type === 'esriFieldTypeOID' || f.type === 'esriFieldTypeGlobalID') return;   // sin ObjectID ni GlobalID
         if (ocultar[f.name]) return;                       // se fusiona en su columna de código
         campos.push({ name: f.name, alias: f.alias || f.name });
         if (f.name === 'Creator') campos.push({ name: '__ips', alias: 'IPS (creador)' });
